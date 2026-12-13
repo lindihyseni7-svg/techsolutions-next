@@ -1,0 +1,56 @@
+.ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ring::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--signal);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition:
+    width 0.35s var(--ease-out),
+    height 0.35s var(--ease-out),
+    margin 0.35s var(--ease-out),
+    background-color 0.3s,
+    opacity 0.3s,
+    font-size 0.2s;
+}
+
+.ring[data-visible="true"]::before {
+  opacity: 1;
+}
+
+.ring[data-state="hover"]::before {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background: rgba(255, 79, 31, 0.12);
+}
+
+.ring[data-state="label"]::before {
+  width: 78px;
+  height: 78px;
+  margin: -39px 0 0 -39px;
+  background: var(--signal);
+  border-color: var(--signal);
+  font-size: 11px;
+}

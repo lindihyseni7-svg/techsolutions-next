@@ -1,0 +1,259 @@
+.section {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 6rem);
+  padding: clamp(4.5rem, 8vw, 8rem) 0 clamp(4.5rem, 8vw, 7rem);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 28px;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.list {
+  border-top: 1px solid var(--line-dark);
+}
+
+.item {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.item h3 {
+  font: inherit;
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  text-align: left;
+  color: var(--muted-light);
+  transition: color 0.35s;
+}
+
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.item[data-active="true"] .row {
+  color: var(--paper);
+}
+
+.item[data-active="true"] .row::before {
+  transform: scaleX(1);
+}
+
+.num {
+  align-self: start;
+  padding-top: 0.55em;
+  color: var(--muted-light);
+}
+
+.item[data-active="true"] .num {
+  color: var(--signal);
+}
+
+.name {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.nameText {
+  font-size: clamp(1.7rem, 1rem + 3vw, 3.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variation-settings: "wdth" 84;
+  transition:
+    transform 0.6s var(--ease-out),
+    font-variation-settings 0.6s var(--ease-out);
+}
+
+.item[data-active="true"] .nameText {
+  font-variation-settings: "wdth" 110;
+}
+
+.short {
+  font-size: var(--step--1);
+  color: var(--muted-light);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  transition:
+    transform 0.5s var(--ease-out),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.item[data-active="true"] .icon {
+  transform: rotate(45deg);
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+.inline {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0.5rem 0 1.75rem;
+  color: var(--muted-light);
+}
+
+.inline[hidden] {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chips li {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-dark);
+  font-size: var(--step--1);
+  color: var(--paper);
+}
+
+.panelWrap {
+  display: none;
+}
+
+.panel {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+
+.panelBody {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.description {
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--paper);
+  max-width: 44ch;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+}
+
+.columns .mono {
+  margin-bottom: 0.7rem;
+  color: var(--muted-light);
+}
+
+.columns ul {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.columns li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.columns li svg {
+  color: var(--signal);
+}
+
+.stack {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.4rem !important;
+}
+
+.stack li {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 1.75rem;
+}
+
+.progress i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  transition: background-color 0.4s;
+}
+
+.progress i[data-on="true"] {
+  background: var(--signal);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(3rem, 5vw, 6rem);
+    align-items: start;
+  }
+
+  .row {
+    padding: 1.6rem 0;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  }
+
+  .short {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      max-height 0.5s var(--ease-out),
+      opacity 0.4s;
+  }
+
+  .item[data-active="true"] .short {
+    max-height: 2em;
+    opacity: 1;
+  }
+
+  .inline,
+  .inline[hidden] {
+    display: none;
+  }
+
+  .panelWrap {
+    display: block;
+    align-self: stretch;
+  }
+}
